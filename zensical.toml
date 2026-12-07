@@ -37,6 +37,7 @@ nav = [
     "software/cloud-software.md",
     "software/hpc-software.md",
     "software/module-environment-guide.md",
+    "software/installing-and-managing-your-own-software-modules-in-hpc.md",
   ] },
   { "Running Jobs" = [
     "running-jobs/index.md",
@@ -48,6 +49,7 @@ nav = [
   { "Reference" = [
     "cloud-servers-with-data-providers.md",
     "high-performance-computing-hpc.md",
+    "slurm-high-performance-computing-hpc.md",
     "tags.md",
   ] },
 ]
@@ -151,7 +153,7 @@ full_output = "llms-full.txt"
 "Storage" = ["storage/*.md"]
 "Software" = ["software/*.md"]
 "Running jobs" = ["running-jobs/*.md"]
-"Reference" = ["cloud-servers-with-data-providers.md", "high-performance-computing-hpc.md"]
+"Reference" = ["cloud-servers-with-data-providers.md", "high-performance-computing-hpc.md", "slurm-high-performance-computing-hpc.md"]
 
 [project.markdown_extensions]
 abbr = {}

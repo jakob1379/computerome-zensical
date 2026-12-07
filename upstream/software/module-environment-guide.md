@@ -495,6 +495,6 @@ software), please send a mail from your department mail to [Computerome
 support](mailto:computerome@dtu.dk) - preferably including a descriptive subject line (Software Request), including the tool name, and information on where the requested software can be obtained (homepage, download information, etc.):
 
 ## User installed software
-Individual users can also install own software in their `Project` (for
-sharing inside the project) or `HOME` (for strictly personal use)
-directories. This is only recommended for software that is actively being developed or maintained at Computerome. Regular software should preferably be available through the standard modules structure.
+Individual users can also install own software in their `PROJECT` (for sharing inside the project) directories.
+This is only recommended for software that is either commercial and licensed, or actively being developed or maintained at Computerome. Regular software should preferably be available through the standard modules structure.
+User `HOME` (for strictly personal use) should generally never be user for applications and data.
