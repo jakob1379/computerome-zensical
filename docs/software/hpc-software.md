@@ -116,3 +116,5 @@ Your project directory is accessible on all compute nodes, making it a suitable 
 ### Custom tool installation video guideline
 
 <video controls preload="none" width="100%"><source src="https://delphiapp.computerome.dk/strapi/uploads/Custom_Tool_a441c48186.mp4" type="video/mp4"></video>
+
+For further information, see [Installing and Managing Your Own Software Modules in HPC](installing-and-managing-your-own-software-modules-in-hpc.md).
