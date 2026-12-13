@@ -25,7 +25,7 @@ To access the HPC solution you need to request an account for you and your users
 
 ## More Information
 - [High-Performance Computing (HPC) Solution](https://computerome.dk/hpc-servers)
-- [Linux Guides ](high-performance-computing-hpc.md)
+- [Linux Guides ](high-performance-computing-hpc.md#useful-guides)
 - [Server Status and Maintenance](https://computerome.dk/operational-status)
 
 ## Getting Started
