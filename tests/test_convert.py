@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 
-from computerome_zensical import escape_placeholders, html_to_markdown, normalize_lists, sync
+from computerome_zensical import escape_placeholders, html_to_markdown, normalize_lists, rewrite_links, sync
 
 
 def test_nested_lists_get_four_space_indent_and_leading_blank_line():
@@ -57,6 +57,14 @@ def test_sync_merges_upstream_changes_into_hand_edits():
         docs.joinpath("q.md").write_text("hand written\n")
         assert sync({"q.md": "upstream\n"}, docs, base)[0] == ("baseline", "q.md")
         assert docs.joinpath("q.md").read_text() == "hand written\n"
+
+
+def test_renamed_section_link_resolves_to_its_new_heading():
+    paths = {"high-performance-computing-hpc": "high-performance-computing-hpc.md"}
+    headings = {"useful-guides": "high-performance-computing-hpc.md"}
+    link = "[Linux Guides](/wiki/high-performance-computing-%28hpc%29%252Flearning-resources)"
+    out = rewrite_links(link, "slurm-high-performance-computing-hpc.md", paths, headings, set())
+    assert out == "[Linux Guides](high-performance-computing-hpc.md#useful-guides)"
 
 
 if __name__ == "__main__":

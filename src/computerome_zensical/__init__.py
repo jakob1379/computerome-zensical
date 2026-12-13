@@ -18,6 +18,8 @@ DOCS = Path("docs")
 BASE = Path("upstream")
 ASSETS = "assets/uploads"
 SKIP = {"user-guide"}
+# upstream links still use section ids the wiki has since renamed
+SECTION_ALIASES = {"learning-resources": "useful-guides"}
 MAX_VENDORED_BYTES = 5_000_000
 
 ICONS = {
@@ -262,6 +264,7 @@ def rewrite_links(text: str, here: str, paths: dict[str, str], headings: dict[st
             dest = paths[slug]
         elif "/" in slug and slug.rsplit("/", 1)[0] in paths:
             parent, sub = slug.rsplit("/", 1)
+            sub = SECTION_ALIASES.get(sub, sub)
             dest, anchor = headings.get(sub, paths[parent]), sub if sub in headings else None
             if not anchor:
                 print(f"warning: {here}: no section for {url}", file=sys.stderr)
