@@ -18,14 +18,14 @@ To access the HPC solution you need to request an account for you and your users
 
 ## How To
 - [Setup two factor authentication (2FA)](two-factor-authentication-2fa.md)
-- [Login in for the first time ](high-performance-computing-hpc.md#login)
-- [Run jobs](running-jobs/index.md#running-jobs)
-- [Transfer data ](high-performance-computing-hpc.md#file-transfer)
-- [Administer my project](high-performance-computing-hpc.md#project-administration)
+- [Login in for the first time ](https://computerome.dk/wiki/high-performance-computing-hpc/login)
+- [Run jobs](https://computerome.dk/wiki/high-performance-computing-hpc/running-jobs)
+- [Transfer data ](https://computerome.dk/wiki/high-performance-computing-hpc/file-transfer)
+- [Administer my project](https://computerome.dk/wiki/high-performance-computing-hpc/project-administration)
 
 ## More Information
 - [High-Performance Computing (HPC) Solution](https://computerome.dk/hpc-servers)
-- [Linux Guides ](high-performance-computing-hpc.md#useful-guides)
+- [Linux Guides ](https://computerome.dk/wiki/high-performance-computing-hpc/learning-resources)
 - [Server Status and Maintenance](https://computerome.dk/operational-status)
 
 ## Getting Started
@@ -41,7 +41,7 @@ This guide will help you start working your research project in [Computerome's H
 
 !!! info "Two Factor Authentication (2FA)"
 
-    Computerome uses Entrust Identity for two factor authentication (2FA). Please download the PrivacyIDEA app before you login to Computerome. For help, see our [Two Factor Authentication (2FA) guide](two-factor-authentication-2fa.md).
+    Computerome uses PrivacyIDEA for two factor authentication (2FA). Please download the PrivacyIDEA app before you login to Computerome. For help, see our [Two Factor Authentication (2FA) guide](two-factor-authentication-2fa.md).
 
 ## Login
 There are 3 ways to login to Computerome's HPC environment: SSH via terminal, SSH via client, and virtual desktop. If need to work with graphical applications we recommend using an SSH client or virtual desktop, which can display graphical applications. We recommend you download the latest versions of [PuTTY SSH client](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or [MobaXterm SSH client](https://mobaxterm.mobatek.net/download.html).  To use the virtual desktop service please download and install the latest version of the
@@ -58,7 +58,7 @@ There are 3 ways to login to Computerome's HPC environment: SSH via terminal, SS
 </div>
 ---
 
-On a Mac or Linux machine open a new Terminal and enter `ssh user_name@hpc.computerome.dk`. Remember to replace `user_name` with your Computerome user name. Next enter the temporary password you received via SMS. Now you will receive an Entrust Identity mobile notification to confirm. After you have confirmed the notification you will be logged into the HPC environment.
+On a Mac or Linux machine open a new Terminal and enter `ssh user_name@hpc.computerome.dk`.Login with the password. Now you will receive an Privacy Identity notification to confirm. After you have confirmed the notification you will be logged into the HPC environment.
 
 ``` bash
 $ ssh user_name@hpc.computerome.dk
@@ -253,10 +253,10 @@ Any rsync and SFTP transfers running on the login node (ssh.computerome.dk), wil
 
 | File Transfer Service | Operating System | 2FA | Documentation |
 | --- | --- | --- |  --- |
-| [File Manager](https://files.computerome.dk/index.php/login) | Linux, Mac, Windows  | Google Authenticator | [File Manager Documentation](high-performance-computing-hpc.md#file-transfer) |
-| [FileZilla](https://filezilla-project.org/) | Linux, Mac, Windows | Entrust Identity| [FileZilla Wiki](https://wiki.filezilla-project.org/Main_Page)|
-| [Cyberduck](https://cyberduck.io/) | Mac, Windows| Entrust Identity| [Cyberduck Wiki](https://docs.cyberduck.io/) |
-| [WinSCP](https://winscp.net/eng/index.php) | Windows | Entrust Identity| [WinSCP Documentation](https://winscp.net/eng/docs/start) |
+| [File Manager](https://files.computerome.dk/index.php/login) | Linux, Mac, Windows  | Google Authenticator/PrivacyIDEA Identity | [File Manager Documentation](https://computerome.dk/wiki/high-performance-computing-hpc/file-transfer) |
+| [FileZilla](https://filezilla-project.org/) | Linux, Mac, Windows | PrivacyIDEA Identity| [FileZilla Wiki](https://wiki.filezilla-project.org/Main_Page)|
+| [Cyberduck](https://cyberduck.io/) | Mac, Windows| PrivacyIDEA Identity| [Cyberduck Wiki](https://docs.cyberduck.io/) |
+| [WinSCP](https://winscp.net/eng/index.php) | Windows | PrivacyIDEA Identity| [WinSCP Documentation](https://winscp.net/eng/docs/start) |
 
 !!! info "Note"
 
@@ -287,7 +287,7 @@ Before you can use [File Manager](https://files.computerome.dk/index.php/login) 
  ## FileZilla
 ---
 
-In order to use [FileZilla](https://filezilla-project.org/)  it needs to be configured to work with Computerome's two factor authentication (2FA) service, Entrust Identity.
+In order to use [FileZilla](https://filezilla-project.org/)  it needs to be configured to work with Computerome's two factor authentication (2FA) service, PrivacyIDEA.
 
 !!! tip "FileZilla Configuration"
 
@@ -308,7 +308,7 @@ In order to use [FileZilla](https://filezilla-project.org/)  it needs to be conf
     Please be aware that Quickconnect no longer works with 2FA in recent versions of [FileZilla.](https://filezilla-project.org/)
 
 ## Cyberduck
-In order to use [Cyberduck](https://cyberduck.io/) it needs to be configured to work with Computerome's two factor authentication (2FA) service, Entrust Identity.
+In order to use [Cyberduck](https://cyberduck.io/) it needs to be configured to work with Computerome's two factor authentication (2FA) service, PrivacyIDEA Identity.
 
 !!! tip "Cyberduck Configuration"
 
@@ -328,40 +328,199 @@ In order to use [Cyberduck](https://cyberduck.io/) it needs to be configured to 
     Computerome does not offer a long-term archive solution or cold storage services for project data. We are working on providing a data archiving solution in the future.
 
 ## Snapshot Recovery
-The snapshot recovery feature allows users to recover individual files or whole directory structures which were deleted up to 4 weeks ago.
+All NFS files and directories are protected by an automated **snapshot mechanism**, which allows you to restore files to previous versions. Snapshots are taken at different intervals and retained for varying durations:
 
-To use the self-service snapshot recovery option, go to the directory, (e.g `example_oops_I_deleted_something`) that used to contain the files you want recover. Then use the `cd` command to go to the hidden `.snapshots` directory which will contain a number of timestamped subdirectories. Now go to the subdirectory that contained the files or directories you wish to recover, before the time of deletion. The deleted files or directories can then be recovered using the `cp` command.
+- **Hourly snapshots**: retained for the past **12 hours**
+- **Daily snapshots**: retained for the past **7 days**
+- **Weekly snapshots**: retained for the past **4 weeks**
 
-``` bash
-$ cd example_oops_I_deleted_something
-$ cd .snapshots
-$ ls -l
-...
-drwx------ 38 <myaccount> <mygroup> 1490 Sep 23 14:32
-drwx------ 38 <myaccount> <mygroup> 1490 Sep 24 13:04
-...
-drwx------ 38 <myaccount> <mygroup> 1490 Sep 24 13:04
-drwx------ 38 <myaccount> <mygroup> 1490 Sep 24 13:04
-...
-drwx------ 36 <myaccount> <mygroup> 1471 Sep 10 07:32
-drwx------ 37 <myaccount> <mygroup> 1464 Sep 17 08:42
+**Snapshot Retention**
+This means you always have:
+
+- Hourly versions of your files (up to 12 hours back)
+- Daily versions of your files (up to 7 days back)
+- Weekly versions of your files (up to 4 weeks back)
+
+**How to Restore Files**
+
+1. Navigate to the directory where the file last existed:
+    ```
+     cd /home/projects/<project-name>/<path-to-directory>
+    ```
+2. List the available snapshots:
+
+```
+ls .snapshots
 ```
 
+Example output:
+```
+@GMT-2025.09.06-21.02.22
+@GMT-2025.09.06-22.02.22
+...
+```
+
+Each entry corresponds to the date and time the snapshot was taken.
+ • Example: @GMT-2025.09.06-21.02.22 → snapshot from 21:02 on September 6, 2025.
+
+3. Change into the snapshot directory:
+```
+cd .snapshots/@GMT-2025.09.06-21.02.22
+```
+
+4. Locate the file you want to restore, then copy it back to your working directory:
+
+```
+cp myfile.txt /home/projects/<project-name>/<target-directory>/
+```
+
+---
+
+More information at [HPC Storage Wiki](storage/hpc-storage.md)
+
 ## Running Jobs
-To run jobs in the HPC environment you first have to submit jobs to a queueing system. The HPC environment queueing system shares compute resources fairly and efficiently among users and schedules when jobs should run. The queueing system is based on [TORQUE](https://support.adaptivecomputing.com/wp-content/uploads/2021/02/torque/torque.htm#topics/torque/0-intro/torquewelcome.htm) (`q` type commands) and [Moab](https://docs.adaptivecomputing.com/8-1-2/enterprise/MAM/help.htm) (`m` type commands). In addition, we provide Perl wrapper scripts which can build job submission scripts for you.
+Users access the Computerome HPC cluster through the login node:
 
-Jobs are submitted to the queueing system from the cluster's login nodes. In HPC the login nodes are `g-12-l0001`, `g-12-l0002`, and `g-12-l0003`. The login nodes act as a platform for users to submit jobs to the rest of the cluster. Please never run jobs on login nodes, as it will affect the performance and stability of the cluster for all users. In addition to login nodes, there are 3 other node types: fat, thin, and GPU.
+```
+hpc.computerome.dk
+```
+Example:
 
-| Node Type | CPUs | Memory |
-| --- | --- | --- |
-| Thin Node | 40 cores | 192 GB |
-| Fat Node | 40 cores | 1.5 TB |
-| GPU Node Type 1 | 40 cores | 192 GB |
-| GPU Node Type 2 | 20 cores | 400 GB |
+```
+ssh username@hpc.computerome.dk
+```
+
+Users interact with SLURM by submitting jobs that request computing resources.
+
+A SLURM job requests:
+
+- CPU resources
+- Memory
+- Runtime
+- GPU resources (if required)
+- Partition
+- Account (Mandatory for any job to be submitted)
+
+---
+
+## Basic SLURM Workflow
+
+The typical workflow is:
+
+```
+Create job script
+        |
+        v
+Submit job
+        |
+        v
+Monitor job
+        |
+        v
+Retrieve results
+```
+
+---
+
+## Available Partitions
+
+The cluster provides several partitions based on Node types as mentioned before in  https://computerome.dk/wiki/user-guide#node-types
+
+| Partition | Purpose |
+|---|---|
+| thinnode | General CPU workloads |
+| noib | CPU nodes without InfiniBand |
+| fatnode | High-memory workloads |
+| gpuv1 | NVIDIA V100 GPU jobs |
+| gpua1 | NVIDIA A100 GPU jobs |
+
+---
+
+## Required Job Parameters
+
+All jobs must specify:
+
+```bash
+#SBATCH --account=<account>
+#SBATCH --job-name=<name>
+#SBATCH --time=<time>
+#SBATCH --ntasks=<tasks>
+#SBATCH --mem=<memory>
+```
+
+Example:
+
+```bash
+#SBATCH --account=my_project
+#SBATCH --job-name=test
+#SBATCH --time=01:00:00
+#SBATCH --ntasks=4
+#SBATCH --mem=8G
+```
+
+---
+
+## Common Commands
+
+Check available nodes:
+
+```bash
+sinfo
+```
+
+Submit a job:
+
+```bash
+sbatch job.sh
+```
+
+View jobs:
+
+```bash
+squeue
+```
+
+Cancel a job:
+
+```bash
+scancel JOB_ID
+```
+
+View job details:
+
+```bash
+scontrol show job JOB_ID
+```
+
+---
+
+## Storage
+
+Temporary job storage is available through:
+
+```
+/scratch/$USER/$SLURM_JOB_ID
+```
+
+Example:
+
+```bash
+cd /scratch/$USER/$SLURM_JOB_ID
+```
+
+Scratch data is automatically removed after the job finishes.
+
+Permanent results should be copied to:
+
+```
+$HOME
+```
+
+or project storage.
 
 !!! tip "Memory Allocation"
 
-    Please note that the node OS uses a small portion of memory. Therefore, the maximum memory that can be allocated to a job for **thin nodes and GPU nodes type 1 is 188 GB**, **for GPU nodes type 2 is 394 GB** and for **fat nodes it is 1511 GB**.
+    Please note that the node OS uses a small portion of memory. Therefore, the maximum memory that can be allocated to a job for **thin nodes and GPU nodes type 1 is 180 GB**, **for GPU nodes type 2 is 390 GB** and for **fat nodes it is 1500 GB**.
 
 ## Best Practices
 Please follow the queueing system best practices to ensure all users can benefit from a stable and well-functioning system.
@@ -369,19 +528,18 @@ Please follow the queueing system best practices to ensure all users can benefit
 !!! tip "Queueing System Best Practices"
 
     - Never run jobs or scripts on the login nodes
-    - Use the `qsub` command to submit batch jobs
+    - Use the `sbatch` command to submit batch jobs
     - Add a delay between jobs when submitting multiple jobs
     - Use job arrays for submitting multiple identical jobs
-    - Use `iqsub` for testing and interactive jobs
+    - Use `isrun` for testing and interactive jobs
     - Use software modules in your pipelines for better environment control
-    - Always included your "group_name" when submitting jobs
-    - 64 KB is the maximum size limit for scripts submitted to the queueing system
+    - Always included your "account" parameter when submitting jobs
     - Scripts submitted to the queuing system should mainly consist of queueing system parameters and job executions
-    - Always specify which type of node you require in order to avoid unwanted costs, if you do not request a specific node type, your job may be submitted to a GPU node
+    - Always specify which type of partition you require in order to avoid unwanted costs, if you do not request a specific node type, your job may be submitted to a GPU node
 
 !!! tip "Login Node"
 
-    Do not run anything compute related on Computerome HPC login nodes (through ssh.computerome.dk or Thinlinc).
+    Do not run anything compute related on Computerome HPC login nodes (through hpc.computerome.dk).
 
     These nodes are only provided for access to Computerome, and should not be used as a personal workstation or for any sort of general work, including data management.
 
@@ -393,69 +551,10 @@ Please follow the queueing system best practices to ensure all users can benefit
 
     Any compute activities, running on the login nodes, will be terminated at the discretion of the system administrators, in order to avoid server overload.
 
-## Job Submission
-Use the command `qsub` and/or `msub` to submit jobs. For documentation on `qsub` and `msub`, see [here](https://support.adaptivecomputing.com/wp-content/uploads/2021/02/torque/torque.htm#topics/torque/commands/qsub.htm) and [here](https://docs.adaptivecomputing.com/8-1-2/enterprise/MAM/help.htm). Please note that the flags for `qsub` and `msub` are the same. In order to submit a job using `qsub` or `msub` you have to specify the options below:
-
-| Option | Description | Parameter(s)|
-| --- | --- | --- |
-| `-W` | Your project "group_name" |  `-W group_list=<group_name>` |
-| `-A` | Your project "group_name" |  `-A <group_name>` |
-| `-l` | Required resources (nodes, node type, CPUs/GPUs, memory, walltime) |  `-l nodes=1:<node_type>:ppn=<number_of_CPUs>:gpus=<number_of_GPUs>,mem=<xxxGB>,walltime=<time_in_seconds>` |
-
-!!! tip "-l option"
-
-    Please note that the `-l` option will contain less or more parameters depending on the resources your job requires.
-
-## Job Submission Examples
-Below are some examples of job submission commands using the `qsub` and `msub` commands
-
-!!! tip "Example 1"
-
-    The following `qsub` command will run a job with *20 CPUs*, *100 GB* of memory, for *one hour*, on a single *thin node*
-
-``` bash
-$ qsub -W group_list=<group_name> -A <group_name> -l nodes=1:thinnode:ppn=20,mem=100gb,walltime=3600 <job_script>
-
-```
-
-!!! tip "Example 2"
-
-    The following `qsub` command will run a job with *40 CPUs*, *150 GB* of memory, for *two hours* on a single *GPU node*
-
-``` bash
-$ qsub -W group_list=<group_name> -A <group_name> -l nodes=1:gpus=1:ppn=40,mem=150gb,walltime=7200 <job_script>
-
-```
-
-!!! tip "Example 3"
-
-    The following `msub` command will run a job with *40 CPUs*, *150 GB* of memory, for *two hours* on a single *GPU node*
-
-``` bash
-$ msub -W group_list=<group_name> -A <group_name> -l nodes=1:gpus=1:ppn=40,mem=150gb,walltime=7200 <job_script>
-
-```
-
-!!! tip "Example 4"
-
-    The following `qsub` command will run a job with *80 CPUs*, *150 GB* of memory, for *two hours* on two *thin nodes*
-
-``` bash
-$ qsub -W group_list=<group_name> -A <group_name> -l nodes=2:ppn=40:thinnode,mem=10gb,walltime=7200 <your script>
-```
-
-!!! tip "Example 5"
-
-    The following `qsub` command will run a job with *40 CPUs*, *50 GB* of memory, for *two hours* on the *g-01-c0052* node
-
-``` bash
-$ qsub -W group_list=<group_name> -A <group_name> -l nodes=g-01-c0052:ppn=40,mem=50gb, walltime=7200 <your script>
-```
-
 ## Job Submission and Project Membership
-In order to give a user access to data generated in a project, jobs must be submitted with parameters `-W group_list=<group_name>` and `-A <group_name>`. Users who are members of `<group_name>` will then be able to access the generated data in the project's directory. `-A` supplies account information for use in the Moab Accounting Manager.
+In order to give a user access to data generated in a project, jobs must be submitted with parameters `---account==<group_name>`. Users who are members of `<group_name>` will then be able to access the generated data in the project's directory. `--account` supplies account information for use in the SLURM Accounting Manager.
 
-To check your group membership use the `id` command. In most cases, `group_name` and `project_name` will be the same and follow the format `xx_12345`.
+To check your group membership use the `id` command. In most cases it will follow the format `xx_12345`.
 
 ``` bash
 $ id
@@ -464,7 +563,7 @@ uid=00001(user) gid=00001(user)
 groups=00001(user),2345(xx_12345),4321(xx_54321)
 ```
 
-Look for the group(s) that do not match the user uid/gid. Then locate those groups in the `/home/project/` directories:
+Look for the group(s) that do not match the user uid/gid. Then locate those groups in the `/home/projects/` directories:
 
 ``` bash
 $ ls -l /home/project | grep -e xx_12345 -e xx_54321
@@ -474,37 +573,64 @@ drwxr-x--- 4 user xx_54321 48 Sep 26 12:27 xx_54321
 ```
 
 ## Script File Example
-The `$PBS...` variables are set by TORQUE. If you already have loaded some modules in your login environment , you do not need to specify them in the jobscript. However, we recommend that you do it since it improves the portability of the jobscript and acts as a reminder of the requirements.
+## SLURM Job Submission
 
-We also strongly advise against the use of the `-V` option, as it makes it hard to debug possible errors during runtime. The complete list of variables str documented in exported batch environment variables. Further examples of TORQUE job submission is documented here. See below for an example script for a file to be submitted with `qsub`:
+The `$SLURM_...` environment variables are automatically set by SLURM when a job is submitted and executed on a compute node.
 
-``` bash
-#!/bin/sh
-### Note: No commands may be executed until after the #PBS lines
+If you have already loaded some modules in your login environment, you may not need to specify them again in your job script. However, we recommend explicitly loading all required modules in the job script, as this improves portability and serves as a reminder of the software requirements.
+
+We also strongly advise against exporting your entire login environment using the `--export=ALL` option when submitting jobs, as this can make it harder to debug potential errors during runtime and may introduce unexpected environment dependencies.
+
+The complete list of SLURM environment variables is documented in the official [SLURM documentation – Environment Variables](https://slurm.schedmd.com/sbatch.html#SECTION_INPUT-ENVIRONMENT-VARIABLES).
+
+Further examples of SLURM job submission are available in the [SLURM sbatch documentation](https://slurm.schedmd.com/sbatch.html).
+
+See below for an example script to be submitted using `sbatch`:
+
+```bash
+#!/bin/bash
+
+### Note: No commands may be executed before the #SBATCH directives.
+### All #SBATCH directives must appear before the first executable command.
+
 ### Account information
-#PBS -W group_list=pr_12345 -A pr_12345
-### Job name (comment out the next line to get the name of the script used as the job name)
-#PBS -N test
-### Output files (comment out the next 2 lines to get the job name used instead)
-#PBS -e test.err
-#PBS -o test.log
-### Only send mail when job is aborted or terminates abnormally
-#PBS -m n
-### Number of nodes
-#PBS -l nodes=1:ppn=8
-### Memory
-#PBS -l mem=120gb
-### Requesting time - format is <days>:<hours>:<minutes>:<seconds> (here, 12 hours)
-#PBS -l walltime=12:00:00
+#SBATCH --account=pr_12345
 
-# Go to the directory from where the job was submitted (initial directory is $HOME)
-echo Working directory is $PBS_O_WORKDIR
-cd $PBS_O_WORKDIR
+### Job name (comment out the next line to use the script filename as the job name)
+#SBATCH --job-name=test
+
+### Output files (comment out the next two lines to use the default job output filename)
+#SBATCH --error=test.err
+#SBATCH --output=test.log
+
+### Only send mail when job is aborted or terminates abnormally
+### Uncomment and configure your email address if required
+##SBATCH --mail-type=FAIL
+##SBATCH --mail-user=your-email@example.com
+
+### Number of nodes and processors per node
+#SBATCH --nodes=1
+#SBATCH --ntasks=8
+#SBATCH --cpus-per-task=1
+
+### Memory
+#SBATCH --mem=120G
+
+### Requesting time - format is HH:MM:SS (here, 12 hours)
+#SBATCH --time=12:00:00
+
+# Go to the directory from where the job was submitted
+# The default submission directory is the current working directory.
+
+echo "Working directory is $SLURM_SUBMIT_DIR"
+cd "$SLURM_SUBMIT_DIR"
 
 ### Here follows the user commands:
-# Define number of processors
-NPROCS=`wc -l < $PBS_NODEFILE`
-echo This job has allocated $NPROCS nodes
+
+# Define number of allocated processors
+NPROCS=$SLURM_NTASKS
+
+echo "This job has allocated $NPROCS processors"
 
 # Load all required modules for the job
 module load tools
@@ -512,43 +638,56 @@ module load perl/5.20.2
 module load <other stuff>
 
 # This is where the work is done
-# Make sure that this script is not bigger than 64kb ~ 150 lines,
-otherwise put in separate script and execute from here
+# Make sure that this script is not bigger than 64 KB (~150 lines).
+# Otherwise, put the commands in a separate script and execute it from here.
+
 <your script>
 ```
 
+### Submitting and managing jobs
+
+Submit a job using:
+
+```bash
+sbatch job.slurm
+```
+
+Check the status of your jobs:
+
+```bash
+squeue -u $USER
+```
+
+Cancel a submitted job:
+
+```bash
+scancel JOBID
+```
+
+Check information about a completed job:
+
+```bash
+sacct -j JOBID
+```
+
 ## Job Arrays
-To submit multiple jobs which are identical you can use job arrays. Job arrays are created using the `-t`option in your qsub submission script. The `-t` option allows many copies of the same script to be submitted at once. Additional information about `-t`option can be found in the `qsub` command [reference](https://support.adaptivecomputing.com/wp-content/uploads/2021/02/torque/torque.htm#topics/torque/commands/qsub.htm). Moreover, the PBS_ARRAYID environmental variable allows you to differentiate between the different jobs in the array. The amount of resources required in the qsub submission script is the amount of resources that each job will get. Please note that jobs in jobs array will run independently and not in any specific order.
-
-``` bash
-  #PBS -t 0-20%5
-```
-
-For example, adding the above line in the qsub script will result in running the job 15 times with no more than 5 actives jobs at any given time. Remember to use the `%#` option for limiting the number of active jobs. `PBS_ARRAYID` values will run from 0 to 20, as shown below:
-
-``` bash
- ( perl process.pl dataset${PBS_ARRAYID} )
-
-  perl process.pl dataset0
-  perl process.pl dataset1
-  perl process.pl dataset2
-  …
-  perl process.pl dataset20
-```
+Here is the detailed documentation for [Array Jobs](running-jobs/slurm-array-jobs.md)
 
 ## Interactive Jobs
-It is strongly recommended to work interactively when you want to test submission scripts. To start an interactive session use the `iqsub` command. After you have answered the questions below you will be redirected to your own private node which you will be able to use for testing without affecting other users.
+It is strongly recommended to work interactively when you want to test submission scripts. To start an interactive session use the `isrun` command. After you have answered the questions below you will be redirected to your own private node which you will be able to use for testing without affecting other users.
 
 ``` bash
-$ iqsub
+$ isrun
 
 [ Interactive job ]
 
-  => [ Select group ]
+  => [ Select account ]
 
     => [ Select time needed (non extendable) ]
 
       => [ Enter number of Processors needed (1-40) ]
+
+       => [ Select partition thinnode, fatnode, gpuv1, gpua1 ]
 
          => [ Enter number of GPUs needed (0-1) ]
 
@@ -561,12 +700,12 @@ $ iqsub
 
     Tips and tricks
 
-If you need to run jobs under different projects, for instance *pr_12345* and *pr_54321*, you must make sure that each project gets accounted for separately in the system's accounting statistics. You need specify the relevant project account (for example, *pr_54321*) for each individual job by using these flags to the `qsub` command:
+If you need to run jobs under different projects, for instance *pr_12345* and *pr_54321*, you must make sure that each project gets accounted for separately in the system's accounting statistics. You need specify the relevant project account (for example, *pr_54321*) for each individual job by using these flags to the `sbatch` command:
 
-`qsub -W group_list=pr_54321 -A pr_54321 ...`
+`sbatch --account=pr_54321 ...`
 
 Or in the job script file, add line like this near the top:
-`#PBS -W group_list=pr_54321 -A pr_5432`
+`#SBATCH --account=pr_5432`
 
 !!! tip "Estimating job resource requirements"
 
@@ -576,35 +715,29 @@ The first time you run your script, you may not have a clear picture of what kin
 
 Thin node:
 
-`qsub -W group_list=<group_NAME> -A <group_NAME> -l nodes=1:ppn=40:thinnode,walltime=99:00:00,mem=180gb -m n <script>`
+`sbatch --account=<group_NAME> --partition=thinnode --nodes=1 --ntasks=40 --mem=180G --time=99:00:00 --mail-type=NONE <script>`
 
 Fat node:
 
-`qsub -W group_list=<group_NAME> -A <group_NAME> -l nodes=1:ppn=40:fatnode,walltime=99:00:00,mem=1200gb -m n <script>`
+`sbatch --account=<group_NAME> --partition=fatnode --nodes=1 --ntasks=40 --mem=1200G --time=99:00:00 --mail-type=NONE <script`
 
-To see the actual resource usage, see the output from the `qstat` command. Add `qstat -f -1 $PBS_JOBID` to the bottom of your script, which will generate something like the following:
+To see the actual resource usage, use the output from the `sacct` command. Add `sacct -j "$SLURM_JOB_ID" --format=JobID,JobName,State,Elapsed,TotalCPU,AllocCPUS,ReqMem,MaxRSS,MaxVMSize` to the bottom of your script, which will generate output similar to the following:
 
-``` bash
-Job Id: <jobid>
-    Job_Name = <job_NAME>
-    Job_Owner = <user>
-    resources_used.cput = 323:00:30
-    resources_used.energy_used = 0
-    resources_used.mem = 1129928kb
-    resources_used.vmem = 3082824kb
-    resources_used.walltime = 12:00:35
-...
-    Resource_List.nodes = 1:ppn=28
-    Resource_List.mem = 120gb
-    Resource_List.walltime = 12:00:00
-    Resource_List.nodect = 1
-    Resource_List.neednodes = 1:ppn=28
-...
+```bash
+JobID          JobName      State       Elapsed    TotalCPU   AllocCPUS  ReqMem  MaxRSS     MaxVMSize
+------------   ----------   ----------  ---------  --------  ---------  ------  ---------  ---------
+123456         test         COMPLETED   12:00:35   323:00:30  28         120G    1129928K   3082824K
+123456.batch   batch        COMPLETED   12:00:35   323:00:30  28
+123456.extern  extern       COMPLETED   12:00:35   00:00:00   28
 ```
 
-!!! tip "Requesting minimum memory size"
+The `TotalCPU` field shows the total CPU time used by the job, `MaxRSS` shows the maximum resident memory used, and `Elapsed` shows the total wall-clock time. The `ReqMem` field shows the memory requested when submitting the job.
 
-    Tips and tricks
+Note that accounting information from `sacct` is generally available after the job has finished. To monitor resource usage while the job is running, use the `sstat` command instead:
+
+```bash
+sstat -j "$SLURM_JOB_ID" --format=JobID,AveCPU,MaxRSS,MaxVMSize
+```
 
 !!! info "Maximum physical amount of RAM"
 
@@ -612,274 +745,168 @@ Job Id: <jobid>
 
 A number of node features can be requested. For example, you may require a minimum physical memory size by requesting:
 
-`qsub -W group_list=<group_NAME> -A <group_NAME> -l nodes=2:ppn=16,mem=120gb <your script>`
+`sbatch --account=<group_NAME> --partition=thinnode --nodes=2 --ntasks=80 --mem=180G --time=99:00:00 --mail-type=NONE <script>`
 
 i.e.: 2 entire nodes, 16 CPU cores on each, the total memory of all
 nodes \>= 120 GB RAM.
 
-!!! tip "Waiting for specific jobs"
+## Running parallel jobs using MPI
 
-    Tips and tricks
+```
+#!/bin/bash
 
-It is possible to specify that a job should only run after another job has completed successfully, please see the `-W` flags in the `qsub` [documentation](https://support.adaptivecomputing.com/wp-content/uploads/2021/02/torque/torque.htm#topics/torque/commands/qsub.htm).
+# General MPI job on Computerome
+# Intel MPI + InfiniBand across multiple nodes
 
-`qsub -W depend=afterok:12345 <your script>`
+# Submit:
+# sbatch mpi_job.sh
 
-Be sure that the exit status of job 12345 is meaningful: if it exits
-with status 0, you second job will run. If it exits with any other
-status, you second job will be cancelled. It is also possible to run a
-job if another job fails `afternotok\` or after another job
-completes, regardless of status `afterany\`. Be aware that the
-keyword `after\` (as in `-W depend=after:12345\` means run
-after job 12345 has started.
+# Change node count:
+# sbatch --nodes=4 mpi_job.sh
 
-!!! tip "Running parallel jobs using MPI"
+# Total MPI ranks = nodes x tasks-per-node
 
-    Tips and tricks
+#SBATCH --partition=thinnode
+#SBATCH --job-name=MPI_JOB
+#SBATCH --output=MPI_JOB_%j.out
+#SBATCH --error=MPI_JOB_%j.err
+#SBATCH --account=sysadmin
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
 
-In order to optimise performance, the queuing system is configured to place jobs on nodes connected to the same InfiniBand switch (30 nodes per switch) if possible. To get nodes close to each other, use `procs=<number_of_procs>` and leave out `node=` and `ppn=`. To avoid interference with other jobs, `procs=` should be a multiple of cores per node (ie. 40 for mpinode). See the example script below:
+# --------------------------------------------------
+# 1. Resource allocation
+# --------------------------------------------------
 
-``` bash
-#!/bin/sh
-### Note: No commands may be executed until after the #PBS lines
-### Account information
-#PBS -W group_list=pr_12345 -A pr_12345
-### Job name (comment out the next line to get the name of the script used as the job name)
-#PBS -N test
-### Output files (comment out the next 2 lines to get the job name used instead)
-#PBS -e test.err
-#PBS -o test.log
-### Only send mail when job is aborted or terminates abnormally
-#PBS -m n
-### Number of nodes, request 240 cores from 6 nodes
-#PBS -l nodes=6:ppn=40
-### Requesting time - 720 hours
-#PBS -l walltime=720:00:00
+#SBATCH --nodes=3
+#SBATCH --ntasks-per-node=40
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=20G
 
-### Here follows the user commands:
-# Go to the directory from where the job was submitted (initial directory is $HOME)
-echo Working directory is $PBS_O_WORKDIR
-cd $PBS_O_WORKDIR
-# NPROCS will be set to 240, not sure if it used here for anything.
-NPROCS=`wc -l < $PBS_NODEFILE`
-echo This job has allocated $NPROCS nodes
+set -euo pipefail
 
-module load tools openmpi/gcc/64/1.10.2 gromacs/5.1.2-plumed
+# --------------------------------------------------
+# 2. Application configuration
+# --------------------------------------------------
 
-export OMP_NUM_THREADS=1
-# Using 236 cores for MPI threads leaving 4 cores for overhead, '--mca btl_tcp_if_include ib0' forces InfiniBand interconnect for improved latency
-mpirun -np 236 $mdrun -s gmx5_double.tpr -plumed plumed2_path_re.dat -deffnm md-DTU -dlb yes -cpi md-DTU -append --mca btl_tcp_if_include ib0
+# Working directory
+WORK_DIR="${SLURM_SUBMIT_DIR:-$PWD}"
+
+# MPI application
+APP="./my_mpi_program"
+
+# Application arguments
+APP_ARGS=""
+
+cd "$WORK_DIR" || {
+    echo "ERROR: Working directory not found: $WORK_DIR"
+    exit 1
+}
+
+if [[ ! -x "$APP" ]]; then
+    echo "ERROR: MPI executable not found or not executable: $APP"
+    exit 1
+fi
+
+# --------------------------------------------------
+# 3. Load modules
+# --------------------------------------------------
+
+module use /services/tools/modulefiles
+
+module load tools
+module load computerome_utils/2.0
+
+# Load the Intel MPI module available on Computerome.
+# Replace with the appropriate module for your application.
+# Example:
+# module load intelmpi/<version>
+
+echo "Loaded modules:"
+module list
+
+# --------------------------------------------------
+# 4. Calculate MPI resources
+# --------------------------------------------------
+
+NP="${SLURM_NTASKS}"
+PPN="${SLURM_NTASKS_PER_NODE%%(*}"
+
+echo "MPI processes per node: $PPN"
+echo "Total MPI processes: $NP"
+
+# --------------------------------------------------
+# 5. Configure MPI environment
+# --------------------------------------------------
+
+# Avoid conflicting Slurm TRES settings
+unset SLURM_TRES_PER_TASK
+
+# Allow memory locking for InfiniBand
+ulimit -l unlimited
+
+# Remove inherited Open MPI / UCX settings
+unset OMPI_MCA_btl
+unset OMPI_MCA_pml
+unset UCX_TLS
+unset UCX_NET_DEVICES
+
+# Intel MPI fabric configuration
+export I_MPI_FABRICS=shm:ofi
+
+# Libfabric provider
+export FI_PROVIDER=mlx
+
+# InfiniBand configuration
+# Only configure these if supported by your provider.
+# export FI_VERBS_IFACE=ib0
+# export FI_VERBS_DEVICE_NAME=mlx5_0
+
+# Intel MPI debugging
+export I_MPI_DEBUG=5
+
+# --------------------------------------------------
+# 6. Print job information
+# --------------------------------------------------
+
+echo "------------------------------------------"
+echo "Job ID:       $SLURM_JOB_ID"
+echo "Job name:     $SLURM_JOB_NAME"
+echo "Nodes:        $SLURM_JOB_NODELIST"
+echo "Node count:   $SLURM_JOB_NUM_NODES"
+echo "Ranks/node:   $PPN"
+echo "Total ranks:  $NP"
+echo "Application:  $APP"
+echo "Working dir:  $PWD"
+echo "Start time:   $(date)"
+echo "------------------------------------------"
+
+# --------------------------------------------------
+# 7. Run MPI application
+# --------------------------------------------------
+
+echo "Starting MPI application..."
+
+set +e
+
+mpiexec -n "$NP" -ppn "$PPN" $APP $APP_ARGS
+
+EXIT_CODE=$?
+
+set -e
+
+# --------------------------------------------------
+# 8. Job summary
+# --------------------------------------------------
+
+echo "------------------------------------------"
+echo "MPI exit code: $EXIT_CODE"
+echo "End time:      $(date)"
+echo "------------------------------------------"
+
+exit "$EXIT_CODE"
 ```
 
-!!! tip "Searching for free resources"
-
-    Tips and tricks
-
-To show what resources are available use the `showbf` command:
-
-`showbf -f <fatnode/thinnode/gpus`
-
-`pestat` can also be used to check what resources are free
-
-``` bash
-$ pestat | grep free
-  risoe-r01-f006  free    29* 1034109  32 1046397  13226  1/1    1    100074 user 1
-  risoe-r01-f010  free   2.4* 1034109  32 1046397  79972  2/1    1*   20078 user 2
-  risoe-r01-f013  free  0.84  1034109  32 1046397   8395  0/0    1    102268 user 3
-  risoe-r02-f015  free  0.81  1034109  32 1046397   8212  0/0    1    102268 user 4
-  risoe-r02-f017  free  0.15* 1034109  32 1046397   8489  0/0    1    102268 user 5
-  risoe-r02-f023  free  0.56  1034109  32 1046397   8313  0/0    1    102268 user 5
-  risoe-r02-f024  free  0.08* 1034109  32 1046397   8101  0/0    1    102268 user 5
-  risoe-r02-f025  free  0.02* 1034109  32 1046397   7984  0/0    1    102268 user 5
-  risoe-r08-cn289  free   1.4  128946  28 133042   3117  1/1    1    102536 user 5
-  risoe-r08-cn300  free   1.5  128943  56 133039   6995  3/2    1*   102406 user 6
-  risoe-r12-cn527  free   1.3  128946  28 133042   2741  1/1    1    10047 user 7
-  risoe-r02-f018  free    29* 1034110  64 1046398  15376  1/1    1    99432 user 7
-```
-
-The node risoe-r01-f010 is occupied by 1 job (9th column) and two users
-(8th column) each requesting 1 core. The node risoe-r02-f024 is totally
-free.
-
-!!! tip "Resource usage"
-
-    Tips and tricks
-
-To inquire about your usage of Computerome, you can run the `usage` command, available through the usage_script module. `usage u` will provide information for yourself. `usage -a <account>` will provide information for any account you are member of.
-
-``` bash
-$ module load tools usage_script/2.0
-$ usage -u
-
-Usage report for <user>
-From 2016-01-04 to 2016-05-30
-Account          CPU Hours       Jobs
--------------------------------------
-pr_12345:         14832.89         13
-pr_23451:         13018.72       2347
-pr_34512:         26585.01        729
-pr_45123:        264068.02       3248
--------------------------------------
-Total:           318504.64       6337
-```
-
-!!! info "Investigating badly behaving jobs"
-
-    Tips and tricks
-
-`pestat`has not been maintained since 2018 and is unsupported. As a result, it may not be up to date with current Moab and TORQUE versions, and you should only use the results as a quideline and pointer to further investigation using standard queueing system tools, such as checkjob, showq and qstat. `pestat` shows status of badly behaving jobs, with bad fields marked by star *
-
-``` bash
-$ module load tools pestat
-$ pestat -f
-
-Listing only nodes that are flagged by *e
-  node state  load    pmem ncpu   mem   resi usrs tasks  jobids/users
-  risoe-r01-f002  free     2* 1034109  32 1046397   8017  1/1    1    103125 s147214
-  risoe-r01-f010  free  0.53* 1034109  32 1046397   8451  0/0    0
-  risoe-r01-f012  free  0.55* 1034109  32 1046397   8019  0/0    0
-  risoe-r02-f019  offl* 0.27  1034107  64 1046395   6590  0/0    0
-  risoe-r02-f024  free     1* 1034109  32 1046397   8730  0/0    0
-  risoe-r03-cn001  excl    29* 128946  28 133042   8266  1/1    1    100096 qyli
-```
-
-One of the most common bad behaviors of batch jobs is exhausting of
-available RAM memory. An example of usage of pestat:
-
-``` bash
-$ pestat | grep -e node -e 263945
-  node state  load    pmem ncpu   mem   resi usrs tasks  jobids/users
-  q008  excl  4.08    7974   4  18628   1275  1/1    4    263945 user
-  q037  excl  4.02    7974   4  18628   1285  1/1    4    263945 user
-```
-
-The example job above is behaving correctly. Please consult the script located at `which pestat` for the description of the fields. The most important fields are: state = Torque state (second column) node can be free (not all the cores used), excl (all cores used) or download = CPU load average (third column)pmem = Physical memory (fourth column) amount of physical RAM installed in the node ncpu = total number of CPU cores (fifth column)resi = Resident (used) memory (seventh column)total memory in use on the given node (the one reported under RES by the "top" command). If used memory exceeds physical RAM on the node, or CPU load is significantly lower than number of CPU cores, the job becomes a candidate to be killed. An example of a job exceeding physical memory:
-
-``` bash
-$ pestat -f | grep 128081
-
-m016  busy* 4.00    7990   4  23992   9937* 1/1    4    128081 user
-m018  excl  4.00    7990   4  23992   9755* 1/1    4    128081 user
-```
-
-An example of a job with incorrect CPU load:
-
-``` bash
-$ pestat -f| grep 129284
-
-a014  excl  7.00*  24098   8  72097   2530  1/1    8    129284 user
-```
-
-## Job Control
-!!! info "Privileged Job Control Commands"
-
-    Please note some commands will only work for privileged accounts. Please contact computerome@dtu.dk if you need to run these.
-
-!!! tip "Checking job status"
-
-    Non-privileged command
-
-`checkjob -v <jobid>`
-
-!!! tip "Monitoring batch jobs"
-
-    Non-privileged command
-
-The TORQUE command `qstat` is used to inquire about the status of one or more jobs:
-
-``` bash
-$ qstat -f <jobid>     (Inquire about a particular jobid)
-$ qstat -r             (List all running jobs)
-$ qstat -a             (List all jobs)
-```
-
-In addition, the Moab scheduler can be inquired using the `showq` command
-
-``` bash
-$ showq -r             (List all running jobs)
-$ showq -i             (List all idle jobs. Idle jobs are ordered from highest priority to lowest priority)
-$ showq                (List all jobs)
-```
-
-If you want to check the status of a particular jobid use `checkjob` command:
-
-``` bash
-$ checkjob <jobid>
-```
-
-!!! tip "Check when job will run"
-
-    Non-privileged command
-
-`showstart <jobid>`
-
-Adding `-v` flag(s) to this command will increase the verbosity
-
-!!! tip "Get status of fair-share"
-
-    Non-privileged command
-
-`diagnose -f`
-
-!!! tip "Canceling a given job"
-
-    Privileged command
-
-`mjobctl -c <jobid>` or `canceljob <jobid>`
-
-Force cancel job, try this if regular cancel fails
-
-`mjobctl -F <jobid>`
-
-!!! tip "Canceling jobs of a given user"
-
-    Privileged command
-
-`mjobctl -c -w user=<user_name>`
-
-!!! tip "Requeue a job"
-
-    Privileged command
-
-`mjobctl -R <jobex>`
-
-!!! tip "Change walltime"
-
-    Privileged command
-
-Changing the wallclock limit of a job by 10 hours 11 minutes and 12 seconds (request Computerome Support in good time to extend walltime for a running job). `<jobex\>` is a regex(7) regular expression preceeded by `x:` e.g.`x:abc12\[0-9\]`
-
-` mjobctl -m wclimit+=10:11:12 <jobex>`
-
-!!! tip "Check resource usage of a completed job"
-
-    Privileged command
-
-`tracejob -v <jobid>`
-
-## Project Administration
 !!! info "Project Administration"
 
-    Request access and administer your project in Computerome's HPC environment using the following forms. Please download and fill in the relevant form and send it to computerome@dtu.dk. For more information, see our [Terms of Use](https://computerome.dk/terms-of-use).
-
-:fontawesome-solid-file-pdf:  [Create a new HPC project](assets/uploads/request_to_create_a_new_HPC_project_updated_3d3575b094.pdf)
-
-:fontawesome-solid-file-pdf:  [Create a new HPC project (DTU)](assets/uploads/request_to_create_a_new_HPC_project_at_dtu_updated_880f7b8d9a.pdf)
-
-:fontawesome-solid-file-pdf:  [Modify user information](assets/uploads/request_to_modify_a_users_information_updated_37fcae683d.pdf)
-
-:fontawesome-solid-file-pdf:  [Add new users to an existing HPC project](assets/uploads/request_to_add_new_users_to_an_existing_HPC_project_updated_826e19ef39.pdf)
-
-:fontawesome-solid-file-pdf:  [Add existing users to an existing HPC project](assets/uploads/request_to_add_existing_users_to_an_existing_HPC_project_updated_6c1fc4ff27.pdf)
-
-:fontawesome-solid-file-pdf:  [Remove user in an HPC project](assets/uploads/request_to_remove_a_user_from_an_HPC_project_updated_8c7a5d3590.pdf)
-
-:fontawesome-solid-file-pdf:  [Inactivate user in an HPC project](assets/uploads/request_to_inactivate_a_user_of_an_HPC_project_updated_9854bbef3e.pdf)
-
-:fontawesome-solid-file-pdf:  [Reactivate user in an HPC project](assets/uploads/request_to_reactivate_a_user_of_an_HPC_project_updated_4871addf0e.pdf)
-
-:fontawesome-solid-file-pdf:  [Request to change legal project owner of an existing HPC project](assets/uploads/Request_to_change_legal_project_owner_of_an_existing_HPC_project_b51ef7cccc.pdf)
-
-:fontawesome-solid-file-pdf: [Request to change technical project owner of an existing HPC project](assets/uploads/Request_to_change_technical_project_owner_of_an_existing_HPC_project_51143240a2.pdf)
-
-:fontawesome-solid-file-pdf:  [Remove legal project owner and add new legal project owner](assets/uploads/request_to_change_legal_project_owner_of_an_existing_HPC_project_updated_6268c2dcc4.pdf)
+    Request access and administer your project in Computerome's HPC environment using the following forms. Please download and fill in the relevant form and send it to computerome@dtu.dk. For more information, see our [Terms of Use](https://computerome.dk/terms-of-use) and follow this [page](managing-projects/hpc-projects.md)
